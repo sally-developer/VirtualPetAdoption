@@ -1,0 +1,86 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Pet Matching Quiz";
+    var matchImage = Model.Match?.Species switch
+    {
+        "Cat" => "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=900&q=85",
+        "Dog" => "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=85",
+        "Rabbit" => "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=85",
+        _ => ""
+    };
+}
+
+<div class="pet-page">
+    <section class="hero text-center">
+        <div class="hero-badge">🐾 A friend is waiting for you</div>
+        <h1>Virtual Pet Adoption</h1>
+        <p>Answer two tiny questions and meet your perfect companion.</p>
+    </section>
+
+    <div class="pet-layout">
+        <form method="post" class="quiz-card">
+            <div class="card-heading">
+                <span class="heading-icon">💙</span>
+                <div>
+                    <span class="eyebrow">PET MATCH QUIZ</span>
+                    <h2>Tell us about you</h2>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label">What is your name?</label>
+                <input asp-for="Name" class="form-control" placeholder="e.g. Alex" required />
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="EnergyPreference" class="form-label">How much energy do you have for a pet?</label>
+                <select asp-for="EnergyPreference" class="form-select" required>
+                    <option value="">Choose your energy level</option>
+                    <option value="1">1 — Very low: I want a calm pet</option>
+                    <option value="2">2 — Low</option>
+                    <option value="3">3 — Medium</option>
+                    <option value="4">4 — High</option>
+                    <option value="5">5 — Very high: I want an active pet</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn find-button">
+                <span>Find My Pet</span>
+                <span aria-hidden="true">→</span>
+            </button>
+        </form>
+
+        @if (Model.Match != null)
+        {
+            <section class="match-card">
+                <div class="match-photo-wrap">
+                    <img src="@matchImage" alt="A lovely @Model.Match.Species" class="match-photo" />
+                    <span class="match-ribbon">Your perfect match</span>
+                </div>
+                <div class="match-content">
+                    <span class="eyebrow">NEW BEST FRIEND</span>
+                    <h2>@Model.Name, meet @Model.Match.Name!</h2>
+                    <p class="match-description">@Model.Match.Description</p>
+                    <div class="match-details">
+                        <span>@Model.Match.Emoji @Model.Match.Species</span>
+                        <span>⚡ @Model.Match.EnergyLevel/5 energy</span>
+                    </div>
+                </div>
+            </section>
+        }
+        else
+        {
+            <section class="waiting-card" aria-label="Pet friends">
+                <div class="floating-paws">🐾 &nbsp; ✦ &nbsp; 🐾</div>
+                <div class="pet-preview-grid">
+                    <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=500&q=85" alt="Cute cat" />
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=500&q=85" alt="Cute dog" />
+                    <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=500&q=85" alt="Cute rabbit" />
+                </div>
+                <h2>Three friends are ready</h2>
+                <p>Complete the quiz to find the one who matches your vibe.</p>
+            </section>
+        }
+    </div>
+</div>
